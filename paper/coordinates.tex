@@ -1,0 +1,70 @@
+\section{Transcendence of the joint spectral radius}\label{sec:special}
+For $X\in\C$ with $|X|>2$, define
+\begin{equation}\label{eq:boettcher}
+ \Phi(X)=X\exp\left(\sum_{k\ge0}3^{-k-1}
+           \log\big(1+f^{\circ k}(X)^{-2}\big)\right),
+\end{equation}
+where the logarithm is given by the Taylor series of $\log(1+u)$ at $u=0$. Since $|f(X)|\ge |X|(|X|^2-1)$, the domain is forward invariant and the series converges locally uniformly. By \eqref{eq:K} this agrees with the real definition. We have $\Phi(f(X))=\Phi(X)^3$ and $\Phi(X)\sim X$ at infinity.
+
+\begin{lemma}\label{lem:special}
+For every rational $z>2$, the number $\Phi(z)$ is transcendental.
+\end{lemma}
+
+Becker and Bergweiler~\cite{BB} studied the transcendence of local conjugacies and their values. Lemma~\ref{lem:special} follows from Nguyen's theorem~\cite[Definition~1.3 and Theorem~1.4]{Nguyen}. Indeed, $f(\mathrm i r)=\mathrm i r(1-r^2)$ for $0<r<1$. The orbit of the critical point $\mathrm i/\sqrt3$ therefore decreases strictly in modulus and never reaches zero. All critical orbits of a power map or a signed Chebyshev polynomial are finite. Thus $f$ is non-integrable in Nguyen's terminology. The domain $|X|>2$, together with infinity, is a functional domain of convergence for $\Phi$. For algebraic $z>2$, Nguyen's theorem implies that $\Phi(z)$ is transcendental or a root of unity. The latter is impossible since $\Phi(z)>1$. We give a direct proof for rational $z$.
+
+\begin{proof}
+\emph{Transcendence of the function.}
+Suppose $\Phi$ is algebraic over $\C(X)$. Choose an irreducible polynomial
+$\cP(X,Y)=\sum_{j=0}^{d_Y}p_j(X)Y^j\in\C[X,Y]$ of degree $d_Y>0$ in $Y$ such that $\cP(X,\Phi(X))=0$. The functional equation shows that $\Phi(X)$ also satisfies $\cP(f(X),Y^3)=0$. By minimality over $\C(X)$ and Gauss's lemma,
+\begin{equation}\label{eq:divides}
+                \cP(X,Y)\mid\cP(f(X),Y^3)\quad\text{in }\C[X,Y].
+\end{equation}
+Neither $p_0$ nor $p_{d_Y}$ is identically zero, and irreducibility gives $\cP(0,Y)\ne0$ as a polynomial.
+
+Choose $0<\delta<1/2$ so that $p_0(X)p_{d_Y}(X)\ne0$ for $0<|X|\le\delta$. For any $0<r_0<\delta$ put $\xi_0=\mathrm i r_0$ and choose any root $\eta_0$ of $\cP(\xi_0,Y)$. Set
+\[
+ \xi_n=f^{\circ n}(\xi_0)=\mathrm i r_n,\qquad
+ \eta_n=\eta_0^{3^n}.
+\]
+Then $\cP(\xi_n,\eta_n)=0$ by \eqref{eq:divides}. The recurrence $r_{n+1}=r_n(1-r_n^2)$ gives $r_n\to0$ and $r_n\ge 2^{-n}r_0$. Cauchy's root bound gives
+$|\eta_n|\le1+\max_{0\le j<d_Y}|p_j(\xi_n)/p_{d_Y}(\xi_n)|$.
+The reciprocal polynomial gives the analogous bound for $|\eta_n|^{-1}$. Since $1/p_0$ and $1/p_{d_Y}$ have at worst poles at zero, we obtain
+\[
+ 3^n\big|\log|\eta_0|\big|=\big|\log|\eta_n|\big|=O_{r_0}(n+1).
+\]
+Thus $|\eta_0|=1$.
+
+Every accumulation point of $\eta_n$ belongs to the finite set
+$S=\{v\in\C:|v|=1,\ \cP(0,v)=0\}$. Choose a nearest point $\eta_n^*\in S$ to $\eta_n$. Compactness gives $|\eta_n-\eta_n^*|\to0$. By \eqref{eq:divides}, cubing maps $S$ into itself. Hence $|\eta_{n+1}^*-(\eta_n^*)^3|\to0$ implies $\eta_{n+1}^*=(\eta_n^*)^3$ for all sufficiently large $n$. As $|\eta_n^2+\eta_n \eta_n^*+(\eta_n^*)^2|\to3$, we then have
+\[
+ |\eta_{n+1}-\eta_{n+1}^*|\ge2|\eta_n-\eta_n^*|.
+\]
+Consequently $\eta_n=\eta_n^*$ eventually. Only countably many initial values $\eta_0$ have an iterate in $S$. Since $r_0$ ranges over an interval, some fixed $\eta_0$ occurs for infinitely many $\xi_0$. This forces $\cP(X,\eta_0)$ to vanish identically. Irreducibility now makes $\cP$ a scalar multiple of $Y-\eta_0$, contrary to $\Phi(X)\sim X$.
+
+\smallskip
+\emph{Transcendence of the value.}
+The function $G(u)=u\Phi(1/u)$ is analytic at zero with $G(0)=1$. Its Taylor coefficients are rational by \eqref{eq:boettcher}, since $f^{\circ k}(1/u)^{-2}$ has order $2\cdot3^k$ at zero. Fix a rational $z>2$ and suppose $\omega=\Phi(z)$ is algebraic. For each positive integer $D$ choose a nonzero $\cQ\in\Z[u,Y]$ of degree at most $D$ in each variable such that $\cQ(u,G(u))$ vanishes to order at least $D^2+2D$ at zero. This imposes $(D+1)^2-1$ homogeneous linear conditions over $\Q$ on $(D+1)^2$ unknowns. The transcendence of $\Phi$ ensures that $\cQ(u,G(u))$ is not identically zero.
+
+Put $\theta_n=1/f^{\circ n}(z)$. Then $G(\theta_n)=\theta_n\omega^{3^n}\to1$, so $\log\theta_n=-3^n\log\omega+o(1)$. For fixed $D$ and sufficiently large $n$, the numbers $\beta_n=\cQ(\theta_n,\theta_n\omega^{3^n})$ satisfy
+\begin{equation}\label{eq:upper}
+ 0<|\beta_n|\le \exp\big(-(D^2+2D)3^n\log\omega+O_{\cQ}(1)\big).
+\end{equation}
+Write $f^{\circ n}(z)=a_n/b_n$ in lowest terms with positive integers $a_n,b_n$. For $H_n=\max(a_n,b_n)$ the cubic gives $H_{n+1}\le2H_n^3$, whence $H_n\le C^{3^n}$ with $C=2H_0$. Choose a positive integer $h_0$ such that $h_0\omega$ is an algebraic integer. Since $\theta_n=b_n/a_n$ and each monomial in $\cQ$ has total degree at most $2D$, the number
+\[
+                  (a_n)^{2D}h_0^{D3^n}\beta_n
+\]
+is a nonzero algebraic integer in $\Q(\omega)$. For every embedding $\sigma:\Q(\omega)\hookrightarrow\C$,
+\[
+ |\sigma(\beta_n)|\le\|\cQ\|_1\max(1,|\sigma(\omega)|)^{D3^n},
+\]
+where $\|\cQ\|_1$ is the sum of the absolute values of its coefficients. The field norm of the nonzero algebraic integer above has absolute value at least one. Isolating the identity embedding gives $\log|\beta_n|\ge -C_* D3^n-O_{\cQ}(1)$, where $C_*$ depends only on $z$ and $\omega$. As $\omega>1$, choosing $D$ large and then letting $n\to\infty$ contradicts \eqref{eq:upper}.
+\end{proof}
+
+By Lemma~\ref{lem:special}, $\Phi(\kappa c)$ is transcendental. The same holds for its twenty-seventh power, which completes the proof of Theorem~\ref{thm:path}.
+
+\subsection{The integer part}
+For $z=\kappa c$ put $z_3=f^{\circ3}(z)$. The functional equation and \eqref{eq:boettcher} give
+\[
+ (z_3^3+z_3)^{1/3}<\Lambda(c)=\Phi(z_3)<\sqrt{z_3^2+1}.
+\]
+The lower bound retains only the first logarithm. The upper bound replaces each iterate by $z_3$ and uses $\sum_{k\ge0}3^{-k-1}=1/2$. Hence $0<\Lambda(c)-z_3<1/(2z_3)$ and $\lfloor\Lambda(c)\rfloor=z_3$.

@@ -1,0 +1,63 @@
+\section{Realization by positive unimodular matrices}\label{sec:realization}
+Let $\mathbf u=(1,0)^{\mathsf T}$ and for each sign $s$ put
+\[
+ M_s(z)=\begin{pmatrix}z&s\\-s&0\end{pmatrix}.
+\]
+For every word $w$, the recurrence \eqref{eq:matching} gives $\mathbf u^{\mathsf T}M_w(z)\mathbf u=C_z(w)$. Let $\|\cdot\|_2$ denote the Euclidean norm and its induced operator norm. For $z>2$ we have
+\begin{equation}\label{eq:norm}
+              C_z(w)\le\|M_w(z)\|_2\le2 C_z(w).
+\end{equation}
+Indeed, in the orthonormal basis $(1,1)^{\mathsf T}/\sqrt2,(1,-1)^{\mathsf T}/\sqrt2$ the generators have diagonal entries $z/2$ and off-diagonal entries $z/2\pm s$. Thus the product is nonnegative in this basis. Its entries sum to $2C_z(w)$, which bounds its operator norm.
+
+\subsection{Tensor products}
+Let $\Sym^m\R^2$ denote the subspace of $(\R^2)^{\otimes m}$ fixed by all permutations of the tensor factors, with the induced Euclidean norm. For a linear map $M$ on $\R^2$, write $\Sym^m M$ for the restriction of $M^{\otimes m}$ to this subspace. This operation preserves products. Moreover,
+\[
+ \|\Sym^m M\|_2=\|M\|_2^m,
+\]
+since Euclidean operator norms multiply under tensor products and a maximizing unit vector for $M$ gives a maximizing pure tensor power.
+
+For each $(j,e,m)\in\mathcal R$, define a map on $(\Sym^m\R^2)^{\otimes j}$ by
+\[
+      \mathbf y_1\otimes\cdots\otimes \mathbf y_j\longmapsto
+      \big((\Sym^m M_s(z_e))\mathbf y_j\big)\otimes \mathbf y_1\otimes\cdots\otimes \mathbf y_{j-1}.
+\]
+When $j=1$ this is simply $\Sym^m M_s(z_e)$. Let $A_s(z)$ be the tensor product of these maps in the order of \eqref{eq:list}. Its dimension is
+\[
+ \prod_{(j,e,m)\in\mathcal R}(m+1)^j=3\cdot 2^2\cdot6\cdot3^5\cdot2^7=d.
+\]
+Along a word $w$, each of the $j$ factors passes through the first position once every $j$ steps. It therefore receives precisely the matrices indexed by one residue class, in their original order. Up to a permutation of the output factors, $A_w(z)$ is the tensor product of the symmetric powers of the corresponding path products. Permutations are isometries. Since $\sum_{(j,e,m)\in\mathcal R}mj=26$, \eqref{eq:norm} gives
+\begin{equation}\label{eq:tensornorm}
+       \mathcal B_z(w)\le\|A_w(z)\|_2\le 2^{26}\mathcal B_z(w).
+\end{equation}
+
+Suppose $z>0$ and $t=z^{-2}\le2^{-35}$. For a nonempty word $w$ of length $p$, let $x$ be its periodic extension. Equations~\eqref{eq:total} and~\eqref{eq:tensornorm} give
+\[
+ \log\|A_w(z)\|_2=27p\log\Phi(z)-D_t(x,p)+O_z(1),
+\]
+with a bound independent of $w$ and $p$. Proposition~\ref{prop:path} and the definition of the joint spectral radius give $\jsr(A_+(z),A_-(z))\le\Phi(z)^{27}$. Applying the same formula to $N$ repetitions of $w$, dividing by $Np$ and letting $N\to\infty$, we obtain by the spectral radius formula
+\begin{equation}\label{eq:periodic}
+ \frac1p\log\rho(A_w(z))=27\log\Phi(z)-\frac{D_t(x,p)}p.
+\end{equation}
+Repetition also gives $\rho(A_w(z))^{1/p}\le\jsr(A_+(z),A_-(z))$. Taking the supremum in \eqref{eq:periodic} and using \eqref{eq:pathgoal} yields the reverse inequality. Hence $\jsr(A_+(z),A_-(z))=\Phi(z)^{27}$.
+
+\subsection{A basis giving positive integer entries}
+Set
+\[
+ W=\begin{pmatrix}2&1\\1&1\end{pmatrix},\qquad
+ J=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ \mathbf v=W^6\binom11=\binom{377}{233},\qquad \mathbf v^{\mathsf T}\mathbf v=\kappa.
+\]
+Fix a positive integer $c$ and take $z=\kappa c$. Then $z^{-2}<2^{-35}$. Put $\gamma_0=c$ and $\gamma_1=c(z^2+1)$, so $z_e=\kappa\gamma_e$ for $e=0,1$. The rotation $R=\kappa^{-1/2}(\mathbf v, -J\mathbf v)$ satisfies
+\[
+ R M_s(z_e)R^{\mathsf T}=\gamma_e\mathbf v\mathbf v^{\mathsf T}+sJ.
+\]
+Apply this conjugation in every position before taking symmetric powers. In position $h$ of the group of $j$ factors use the columns of $W^{j-h}$ as the new basis, for $1\le h\le j$. The map from $h$ to $h+1$ for $h<j$ now has matrix $W$. The map from $j$ to $1$ has matrix
+\begin{equation}\label{eq:return}
+ W^{1-j}(\gamma_e\mathbf v\mathbf v^{\mathsf T}+sJ)=W^{7-j}
+       \begin{pmatrix}\gamma_e&\gamma_e+s\\\gamma_e-s&\gamma_e\end{pmatrix}W^6,
+\end{equation}
+since $W^6JW^6=J$. All these matrices have integer entries and determinant one. Each row of the middle matrix in \eqref{eq:return} has a positive entry, even when $\gamma_e=1$. As $j\le7$, multiplication by $W^6$ on the right and $W^{7-j}$ on the left makes every entry at least two.
+
+For $0\le k\le m$ take as the $k$th symmetric basis vector the sum of all elementary tensors with exactly $k$ occurrences of the second basis vector. Each positive integer matrix acts on these sums with positive integer coefficients, since the coefficients are constant on each permutation orbit. If every entry is at least two, the same holds on the symmetric power. The inverse has integer entries whenever the original inverse does.
+
+Let $P_s(c)$ be the resulting matrix of $A_s(\kappa c)$, using lexicographic order on the tensor basis with the last position varying fastest. The preceding formulas specify its entries as polynomials in $c$ with integer coefficients. Each entry is at least two, since each group contains a factor from \eqref{eq:return} and the cyclic permutations only reorder coordinates. Each of the five maps is unimodular. Its determinant occurs to the even power $d/(m+1)^j$ in the tensor product. Thus $\det P_s(c)=1$ for every positive integer $c$, so $\det P_s(X)=1$ identically. The basis is independent of $s$, and simultaneous similarity gives \eqref{eq:target}.

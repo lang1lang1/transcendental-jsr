@@ -1,0 +1,27 @@
+\section{Binary matrices without the finiteness property}\label{sec:lift}
+Jungers and Blondel~\cite[proof of Theorem~2]{JB} reduced nonnegative integer matrices to binary matrices with the same joint spectral radius. We use polynomial matrices to preserve the determinant as well.
+
+\begin{corollary}\label{cor:binary}
+For each positive integer $c$, there are matrices $B_+,B_-$ with entries in $\{0,1\}$ and determinant one such that $\jsr(B_+,B_-)=\Lambda(c)$. Every sufficiently long product is strictly positive. For every nonempty word $w$,
+\[
+ \rho(B_w)^{1/|w|}=\rho(P_w(c))^{1/|w|}<\Lambda(c).
+\]
+\end{corollary}
+\begin{proof}
+Fix $c$. Each $P_s(c)$ is a product of permutation matrices and nonnegative integer unitriangular matrices. To see this, consider a nonnegative integer matrix $\left(\begin{smallmatrix}a&b\\g&h\end{smallmatrix}\right)$ with $ah-bg=1$. Unless it is the identity, one row dominates the other componentwise. Indeed, $a>g$ and $h>b$ give $1\ge b+g+1$, forcing $b=g=0$, whereas $a<g$ and $h<b$ give a negative determinant. Subtracting the smaller row from the larger decreases the sum of the entries. Induction therefore factors the matrix into nonnegative elementary shears. In the bases of Section~\ref{sec:realization}, symmetric powers of these shears are unitriangular. Applying one shear at a time to one tensor factor and permuting the factors proves the assertion.
+
+For each sign $s$ we form a list of $d$ words on the alphabet $\{1,\ldots,d\}$, one for each row of $P_s(c)$. Initially the word in row $i$ consists of the single letter $i$. For each successive left multiplication by a factor $\mathsf U$, replace the word in row $i$ by the concatenation, in increasing order of $j$, of $\mathsf U_{ij}$ copies of the previous word in row $j$. Number positions starting at zero. In the final list let $I_{s,i,j}$ be the set of positions occupied by $j$ in row $i$, and define
+\[
+ (\mathcal F_s(X))_{ij}=\sum_{k\in I_{s,i,j}} X^k.
+\]
+Then $\mathcal F_s(1)=P_s(c)$. At each step the polynomial matrix for the current list is multiplied on the left by a polynomial matrix with the same support as $\mathsf U$. Each copy contributes the monomial whose exponent is its starting position in the new word. For a unitriangular factor this multiplier is triangular with monomial diagonal. For a permutation factor it is a permutation matrix. Thus $\det\mathcal F_s(X)=X^{\iota_s}$ for some integer $\iota_s\ge0$, since evaluation at one fixes the sign.
+
+Choose an odd prime $\ell$ larger than every final word length for both signs. Let $\Pi$ be the permutation matrix of addition by one on $\Z/\ell\Z$. Substituting $\Pi$ for $X$ in each entry of $\mathcal F_s$ gives a binary matrix $B_s$ of order $d\ell$, since the powers with distinct exponents in $[0,\ell-1]$ have disjoint supports. Diagonalizing $\Pi$ yields
+\[
+ \det B_s=\prod_{\zeta^\ell=1}\det\mathcal F_s(\zeta)
+         =\prod_{\zeta^\ell=1}\zeta^{\iota_s}=1.
+\]
+For any word $w$, the product $B_w$ acts on vectors constant within each block by $P_w(c)$. Its row sums are those of $P_w(c)$, each repeated $\ell$ times. Hence $\|B_w\|_\infty=\|P_w(c)\|_\infty$ by nonnegativity, proving equality of the joint spectral radii. Applying the norm identity to repetitions of $w$ gives $\rho(B_w)=\rho(P_w(c))$ by the spectral radius formula. For nonempty $w$, the strict inequality follows from \eqref{eq:periodic} and Proposition~\ref{prop:path}, since $P_w(c)$ is similar to $A_w(\kappa c)$.
+
+Every entry of $P_s(c)$ is at least two. Hence each block of $B_s$ contains at least two distinct cyclic shifts. Fix any sequence of block indices from an input block to an output block. At each step the set of attainable residues contains two distinct translates of the previous set until that set is full. Indeed, no nonempty proper subset of $\Z/\ell\Z$ is invariant under translation by a nonzero residue, since $\ell$ is prime. Starting from one residue, the cardinality therefore increases by at least one at every step until it reaches $\ell$. Every product of length at least $\ell-1$ is strictly positive.
+\end{proof}

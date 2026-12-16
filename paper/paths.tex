@@ -1,0 +1,93 @@
+\section{Matchings on paths}\label{sec:paths}
+We use the alphabet $\{+1,-1\}$ and write $+$ and $-$ for its letters in subscripts. For a word $w=x_1\cdots x_n$ of length $|w|=n$ and a pair of matrices $A_+,A_-$, we write
+\[
+ A_w=A_{x_n}\cdots A_{x_1}.
+\]
+The empty word has length zero and represents the identity. We use the same convention for all pairs indexed by signs.
+
+Let $t$ be an indeterminate. The path associated with $w$ has vertices $1,\ldots,n$. Give the edge joining $i-1$ and $i$ weight $-t x_{i-1}x_i$ for $2\le i\le n$. A matching is a set of edges with no common endpoints. Let $F_t(w)$ be the sum, over all matchings, of the products of their edge weights. The empty matching contributes one. For $n\ge1$ and $0\le i\le n$, put $\psi_i=F_t(x_1\cdots x_i)$. Separating the matchings according to whether they contain the last edge gives
+\begin{equation}\label{eq:matching}
+ \psi_0=\psi_1=1,\qquad \psi_i=\psi_{i-1}-t x_{i-1}x_i\psi_{i-2}\quad(2\le i\le n).
+\end{equation}
+Define the polynomial $C_z(w)=z^{|w|}F_{z^{-2}}(w)$ in $z$. In this sum each unmatched vertex has weight $z$ and each matched edge has weight $-x_{i-1}x_i$.
+
+\subsection{Eliminating two residue classes}
+For a sign $s$, let $\alpha_s$ be the two-letter word $(s,-s)$. For a word $y=y_1\cdots y_q$, insert $\alpha_s$ at both ends and between consecutive letters. We claim that
+\begin{equation}\label{eq:finite}
+ C_z(\alpha_s\,y_1\,\alpha_s\,y_2\cdots \alpha_s\,y_q\,\alpha_s)=(z^2+1)\, C_{f(z)}(y).
+\end{equation}
+For the empty word the argument of $C_z$ on the left is just $\alpha_s$. To prove the identity, let $y^{(0)}$ be empty and set $y^{(i)}=y^{(i-1)}\alpha_s y_i$ for $1\le i\le q$. Write $U_i=C_z(y^{(i)}\alpha_s)$ and $V_i=C_z(y^{(i)} s)$. Then $U_0=z^2+1$ and $V_0=z$. For $i\ge1$, \eqref{eq:matching} gives
+\[
+ C_z(y^{(i)})=z U_{i-1}+s y_i V_{i-1},\qquad
+ V_i=z C_z(y^{(i)})-s y_i U_{i-1},\qquad U_i=z V_i+C_z(y^{(i)}).
+\]
+Thus $(z^2+1)V_i-zU_i=-s y_i U_{i-1}$, with the left side zero at $i=0$. For $q\ge1$, substitution gives $U_1=f(z)U_0$ and
+\[
+ U_i=f(z)U_{i-1}-y_{i-1}y_i U_{i-2}\qquad(2\le i\le q).
+\]
+This is the recurrence for $(z^2+1)C_{f(z)}(y_1\cdots y_i)$, proving \eqref{eq:finite}. For $t=z^{-2}$ the change of parameter is
+\[
+                \tau(t)=\frac{t^3}{(1+t)^2}=f(z)^{-2}.
+\]
+
+\subsection{Logarithmic increments and boundary terms}
+The ratios $\chi_i=\psi_i/\psi_{i-1}$ satisfy $\chi_1=1$ and
+\begin{equation}\label{eq:quotient}
+             \chi_i=1-t x_{i-1}x_i/\chi_{i-1}\qquad(2\le i\le n).
+\end{equation}
+For $t\in\C$ with $|t|\le1/5$, induction gives $|\chi_i-1|\le1/3$. Hence all the ratios exist, and the logarithm defined by its series at one satisfies $|\log\chi_i|\le\log(3/2)$. For real $t$ in this range, all $\psi_i$ are positive.
+
+Write $[t^k]$ for extraction of the coefficient of $t^k$ at zero. Once $i\ge k+1$, the coefficient $[t^k]\log\chi_i$ depends only on the last $k+1$ signs of the prefix. Indeed, each use of \eqref{eq:quotient} introduces a factor of $t$ in front of the reciprocal. For a two-sided sequence $x\in\{+1,-1\}^{\Z}$, an integer $h$ and a positive integer $j$, define $g_j(t,x,h)$ by taking these coefficients along
+\[
+ \ldots,x_{h-2j},x_{h-j},x_h.
+\]
+More precisely, its coefficient of degree $k$ is the corresponding coefficient of $\log\chi_{k+1}$ for the word $(x_{h-(k-i)j})_{i=0}^k$. By Cauchy's estimate on the finite paths its modulus is at most $5^k\log(3/2)$. Thus $g_j$ converges for $|t|<1/5$.
+
+For a finite interval $I\subset\Z$, let $x|_I$ denote the word on $I$. Write $x_{I,r,j}$ for the subword on indices congruent to $r$ modulo $j$, in increasing order. For $z>\sqrt5$ and $t=z^{-2}$ we have
+\begin{equation}\label{eq:boundary}
+ \sum_{r=0}^{j-1}\log C_z(x_{I,r,j})=
+ \sum_{h\in I}\big(\log z+g_j(t,x,h)\big)+O_{z,j}(1).
+\end{equation}
+Indeed, the coefficients of degree $k$ in the two sums of logarithmic increments agree except possibly at the first $kj$ sites of $I$. The absolute error is at most $2j\log(3/2)\sum_{k\ge1}k(5t)^k$, independently of $I$ and $x$.
+
+\subsection{Five families of paths}
+For integers $e\ge0$ write $z_e=f^{\circ e}(z)$ and $t_e=\tau^{\circ e}(t)$. For $z>2$ and $t=z^{-2}$ this gives $t_e=z_e^{-2}$. In particular $z_0=z$ and $t_0=t$. Telescoping the identity $\log z_{k+1}=3\log z_k+\log(1+t_k)$ gives
+\begin{equation}\label{eq:K}
+ K(t)=\sum_{k\ge0}3^{-k-1}\log(1+t_k)=\log(\Phi(z)/z).
+\end{equation}
+The series converges since $0<t_k\le t$, proving the existence of the limit defining $\Phi$. In particular $3K(t)=\log(1+t)+K(\tau(t))$ and $\Phi(f(z))=\Phi(z)^3$.
+
+For the remainder of this section take $z>\sqrt5$. The five families of paths are indexed by the triples $(j,e,m)$ in
+\begin{equation}\label{eq:list}
+ \mathcal R=\{(1,0,2),(2,0,1),(1,1,5),(5,1,2),(7,1,1)\}.
+\end{equation}
+Here $j$ is the spacing, $e$ the number of iterations of $f$, and $m$ the multiplicity. For $w=x|_I$ define
+\begin{equation}\label{eq:product}
+             \mathcal B_z(w)=\prod_{(j,e,m)\in\mathcal R}\prod_{r=0}^{j-1}
+                            C_{z_e}(x_{I,r,j})^m .
+\end{equation}
+Translating $I$ together with its letters merely permutes the residue classes. To compare the logarithm of this product with $27|I|\log\Phi(z)$, put
+\[
+ \mathcal L(t,x,h)=\sum_{(j,e,m)\in\mathcal R}m\big(K(t_e)-g_j(t_e,x,h)\big).
+\]
+Since $\sum_{(j,e,m)\in\mathcal R}m3^e=27$, \eqref{eq:boundary} gives
+\begin{equation}\label{eq:total}
+ 27|I|\log\Phi(z)-\log \mathcal B_z(x|_I)=\sum_{h\in I}\mathcal L(t,x,h)+O_z(1).
+\end{equation}
+For a sequence $x$ of period $p\ge1$ let $D_t(x,p)=\sum_{h=0}^{p-1}\mathcal L(t,x,h)$. The period need not be minimal. The terms with $e=0$ determine the linear coefficient of $D_t(x,p)$. Those with $e=1$ first contribute in degree three.
+
+\begin{lemma}\label{lem:path-step}
+Fix $0<t<1/5$, a sign $s$ and a $p$-periodic sign sequence $y$. For $i\in\Z$ set $(E_s y)_{3i}=s$, $(E_s y)_{3i+1}=-s$ and $(E_s y)_{3i+2}=y_i$. Then
+\begin{equation}\label{eq:decimation}
+                  D_t(E_s y,3p)=D_{\tau(t)}(y,p).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take $z=t^{-1/2}$ and repeat the period of length $3p$ a total of $N$ times. At each spacing $j$ in \eqref{eq:list}, the path visits the three residue classes modulo three cyclically, since $3\nmid j$. Between successive sites of the form $3i+2$ it encounters a fixed pair of opposite signs. For sufficiently large $N$, each path has at least one site of this form. Extend the path at each end by at most two signs so that it begins and ends with the fixed pair. By \eqref{eq:quotient} and reversal symmetry of the matching sum, this changes its logarithm by $O_z(1)$.
+
+Apply \eqref{eq:finite} to each extended path. The indices $3i+2$ in a fixed class modulo $j$ correspond to a single class of indices $i$ modulo $j$, and the correspondence is bijective. Thus the remaining paths are precisely those from $N$ copies of the period of $y$ at parameter $f(z)$. The factors $z_e^2+1$ in \eqref{eq:finite} contribute a bounded total to the logarithm. Hence
+\[
+ \log \mathcal B_z((E_s y)|_{[0,3pN-1]})=\log \mathcal B_{f(z)}(y|_{[0,pN-1]})+O_z(1).
+\]
+Apply \eqref{eq:total} to both sides and use $\Phi(f(z))=\Phi(z)^3$. Dividing by $N$ and letting $N\to\infty$ gives \eqref{eq:decimation}.
+\end{proof}

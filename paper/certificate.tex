@@ -1,0 +1,222 @@
+\section{A bound for all periods}\label{sec:induction}
+Throughout this section $0<t\le2^{-35}$, a condition preserved by $\tau$. We prove that
+\begin{equation}\label{eq:pathgoal}
+ D_t(x,p)>0\quad\text{for every $p$-periodic $x$},\qquad
+ \inf_{p\ge1}\ \inf_{x\text{ of period }p}\frac{D_t(x,p)}p=0.
+\end{equation}
+We mark edges joining equal signs. The gaps between marks determine the first nonzero coefficient through degree seven. If all seven vanish, the gaps determine a decomposition into blocks of length three.
+
+\subsection{A uniform remainder estimate}
+Write $L_n(x,h)=[t^n]\mathcal L(t,x,h)$ and $S_n=S_n(x,p)=[t^n]D_t(x,p)$ for $n\ge1$. Put $\mathcal E=\mathcal L-\sum_{n=1}^7t^n L_n$. For $|t|\le1/5$ we have $|\tau(t)|\le|t|/16$ and $|K(t)|\le\tfrac12\log(5/4)$ by \eqref{eq:K}. The logarithmic increment on a finite path has modulus at most $\log(3/2)$. Taking a path long enough to determine the coefficient and applying Cauchy's estimate gives
+\[
+ \big|[t^n]\big(K(t_e)-g_j(t_e,x,h)\big)\big|\le 5^n\quad(e=0,1),\qquad |L_n(x,h)|\le11\cdot5^n.
+\]
+If $x$ and $x'$ agree on a finite interval $I$, then, with $B=2^{28}t^8$,
+\begin{equation}\label{eq:path-tail}
+ |\mathcal E(t,x,h)|\le B,\qquad
+ \left|\sum_{h\in I}\big(\mathcal E(t,x,h)-\mathcal E(t,x',h)\big)\right|\le B.
+\end{equation}
+Indeed, at degree $n$ only the first $jn$ sites of $I$ can contribute a difference at spacing $j$. Since $\sum_{(j,e,m)\in\mathcal R}mj=26$, both bounds follow from $52\sum_{n\ge8}n(5t)^n\le52\cdot9\cdot5^8t^8<B$.
+
+\subsection{Gaps between marked edges}
+Write $\varepsilon_i=x_ix_{i+1}$ and mark edge $i$ if $\varepsilon_i=1$. For the coefficient calculations we may take $p$ to be a period of $\varepsilon$ even if $x_{i+p}=-x_i$. All products involve an even number of signs, so this amounts to summing over $2p$ sites and dividing by two. Put $R_j=\sum_{i=0}^{p-1}x_i x_{i+j}$. By \eqref{eq:quotient} and \eqref{eq:K},
+\[
+ S_1=p+2R_1+R_2,\qquad S_2=p+2R_2+R_4.
+\]
+Since $1+ab+bc+ac=4\ind_{\{a=b=c\}}$ for signs, $S_1$ counts constant triples with weight four. If $S_1=0$, three equal signs at spacing two force the opposite sign at both intervening sites. Thus $S_2$ counts alternating words of length five with weight four.
+
+Suppose $S_1=S_2=0$. Every four consecutive edges contain a mark and no two marks are adjacent. Write $m_i$ for the successive marked positions, $d_i=m_{i+1}-m_i\in\{2,3,4\}$ for the gaps and $k$ for the number of marks per period. Let $N_w$ count occurrences of a word $w$ of gaps starting at a mark in one period. We always read words in the two-sided extension, even when they exceed the period.
+
+For $w$ of length $\ell\ge1$ let $s_r$ be the sum of its first $r$ gaps. For a finite set $A\subset\Z$ of edge offsets put
+\[
+ H_A(w)=4(-1)^{|A|}\!\sum_{a\in A,\ a+s_\ell\in A}
+ (-1)^{\#\{r:0<r<\ell,\ a+s_r\in A\}}.
+\]
+Then
+\begin{equation}\label{eq:gap-sum}
+ \sum_{i=0}^{p-1}\prod_{a\in A}\varepsilon_{i+a}
+ =(-1)^{|A|}(p-2|A|k)+\sum_{w\ne\varnothing} H_A(w)N_w.
+\end{equation}
+Indeed, expand $\varepsilon_i=-1+2\ind_{\{i\text{ marked}\}}$. Selecting at most one mark gives the first term. Otherwise fix the first and last selected marks. All marks between them determine $w$, and each intervening mark in the translated support contributes $1-2=-1$ on summing over its two choices. Thus $H_A(w)=0$ unless two offsets differ by $s_\ell$. For an integer interval $[0,b)$ the coefficient is $4(-1)^{b+\ell-1}\max(b-s_\ell,0)$.
+
+\subsection{Degrees three through five}
+\begin{lemma}\label{lem:low}
+For $3\le n\le5$, the formula for $S_n$ below holds whenever $S_1=\cdots=S_{n-1}=0$.
+\begin{equation}\label{eq:low}
+ \begin{aligned}
+ S_3&=4(N_{22}-N_{222}+N_{33}),\\
+ S_4&=8N_{22}+4N_{232},\\
+ S_5&=4(N_{434}+N_{344}+N_{443}+2N_{444}).
+ \end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $G_{n,j}=-\sum_{i=0}^{p-1}[t^n]g_j(t,x,i)$. With $u_r=x_{i-(r-1)j}x_{i-rj}$, successive expansions of the logarithm and the negative powers in \eqref{eq:quotient} give
+\begin{equation}\label{eq:compositions}
+ -[t^n]g_j(t,x,i)=\sum_{\substack{k_1+\cdots+k_\ell=n\\ \ell\ge1,\ k_r\ge1}}
+ \frac{1}{k_1}\prod_{r=2}^\ell\binom{k_{r-1}+k_r-1}{k_r}\prod_{r=1}^\ell u_r^{k_r}.
+\end{equation}
+Indeed, the logarithm supplies $1/k_1$ and each reciprocal power $\chi^{-k_{r-1}}$ supplies the next binomial coefficient. Write $[0,a,b,h]_j=\sum_{i=0}^{p-1}x_i x_{i+ja}x_{i+jb}x_{i+jh}$ for $0<a<b<h$. Reducing $u_r^2=1$ and translating the sums gives
+\begin{align*}
+ G_{3,j}&=\tfrac73 R_j+R_{3j},\\
+ G_{4,j}&=\tfrac74p+2[0,1,2,3]_j+4R_{2j}+R_{4j},\\
+ G_{5,j}&=\tfrac{66}5R_j+2[0,1,2,4]_j+2[0,2,3,4]_j+7R_{3j}+R_{5j}.
+\end{align*}
+By \eqref{eq:K}, $3K(t)+8K(t_1)=\log(1+t)+3\log(1+t_1)+3K(t_2)$. Since $t_2$ has order nine, for $3\le n\le5$ we obtain
+\[
+ S_n=\frac{(-1)^{n-1}}n p+2G_{n,1}+G_{n,2}
+ +(-1)^{n-3}(n-2)(3p+5R_1+2R_5+R_7).
+\]
+By linearity, \eqref{eq:gap-sum} expresses each $S_n$ as $\lambda_n p+\mu_n k+\sum_{w\ne\varnothing} J_n(w)N_w$, where $J_n$ is the corresponding linear combination of the $H_A$. The supports for $R_b$ and $[0,a,b,h]_j$ are $[0,b)$ and $[0,ja)\cup[jb,jh)$, respectively. Since the gaps sum to $p$, each gap $a$ contributes $A_n(a)=a\lambda_n+\mu_n+J_n(a)$. Split this equally between the pairs on either side. The resulting weight of $ab$ is $J_n(ab)+(A_n(a)+A_n(b))/2$.
+
+The table gives the nonzero pair and triple weights up to reversal, with the weight in parentheses. Each row assumes the preceding coefficients vanish.
+\begin{center}\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}crrlll@{}}
+\toprule
+$n$ & $\lambda_n$ & $\mu_n$ & $(A_n(2),A_n(3),A_n(4))$ & Pairs & Triples\\
+\midrule
+3 & $-8$ & $44$ & $(-8,0,0)$ & $22(4),33(4)$ & $222(-4)$\\
+4 & $36$ & $-216$ & $(32,8,0)$ & $22(-8)$ & $222(16),232(4)$\\
+5 & $-40$ & $132$ & $(-16,12,16)$ & $23(-10),24(-4)$ & $234(4),242(8),243(4)$\\
+  & & & & $34(2),44(8)$ & $323(8),324(4)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, $R_8,-2R_7$ and $2[0,1,2,3]_2$ give $J_4(23)=-12-16+8=-20$, so the pair weight is zero. The largest support diameters in degrees three to five are $6,7,9$, respectively. Thus only $222$ can contribute beyond pairs in degree three. This gives $S_3$ as stated. If it vanishes, $33$ is absent and every $22$ is followed by a $2$. Hence either $22$ is absent or all gaps are twos. In either case $N_{222}=N_{22}$, which gives the formula for $S_4$.
+
+In degree five, $22,33,232$ are absent, so four gaps sum to at least ten. Split the weight of each pair between its letters according to the rule
+\[
+ 23\mapsto(-4,-6),\quad 24\mapsto(0,-4),\quad 34\mapsto(2,0),\quad 44\mapsto(4,4).
+\]
+Reverse the allocation for the reversed pair. Add to each triple the two amounts assigned to its middle letter. This cancels all the triple weights in the last row. Of the remaining triples, $424,244,442,343$ have weight zero, $434,344,443$ have weight four and $444$ has weight eight. This proves \eqref{eq:low}.
+\end{proof}
+
+\subsection{Degrees six and seven}
+\begin{lemma}\label{lem:high}
+If $S_1=\cdots=S_5=0$, then
+\begin{equation}\label{eq:high}
+ S_6=4(N_{2424}+N_{4242}),\qquad Q:=S_7+4S_6=8N_{44}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+By \eqref{eq:low} the gap sequence avoids $22,33,232,434,344,443,444$. Thus each $44$ is flanked by twos. A sequence without twos would contain $33,434$ or $444$. Between successive twos the intervening word is one of
+\[
+ 4,\quad34,\quad43,\quad343,\quad44.
+\]
+Indeed, unless $44$ fills the interval, the threes and fours alternate and $434$ is forbidden. The empty word and $3$ are excluded by $22$ and $232$.
+
+\emph{The case without $44$.}
+After deleting threes, twos and fours alternate. Thus there are bits $b_i$ of period $k$ and an integer $u$ such that
+\begin{equation}\label{eq:gap-bits}
+ d_i=3+b_{i+1}-b_i,\qquad m_i=u+3i+1+b_i.
+\end{equation}
+Indeed, a $2$ prescribes $1\to0$, a $4$ prescribes $0\to1$ and a $3$ leaves the bit unchanged. The gaps sum to $3k$. Set $y_i=(2b_i-1)s$ for a sign $s$. In $E_sy$ translated by $u$, exactly one marked edge starts in block $i$, at $m_i$. For $b_i=1$ it ends at the first sign of the next block. The marks determine $x$ up to a simultaneous sign change, so one choice of $s$ gives $x$.
+
+The gaps $33$ correspond to a constant triple in $y$, and $2424,4242$ to five alternating signs. Thus $S_1(y,k)=0$ and $S_2(y,k)=4(N_{2424}+N_{4242})$. By \eqref{eq:decimation},
+\[
+ D_t(x,3k)=D_{t_1}(y,k)=S_2(y,k)(t^6-4t^7)+O(t^8),
+\]
+which proves \eqref{eq:high} in this case.
+
+\emph{Inserting a four.}
+Replace a single $4$ between successive twos by $44$, changing $a242b$ to $a2442b$ with $a,b\in\{3,4\}$. Write $\delta$ for the change in a period sum and put $q=\ind_{\{a=4\}}+\ind_{\{b=4\}}$. We prove
+\begin{equation}\label{eq:insert}
+ \delta S_6=-4q,\qquad \delta Q=8.
+\end{equation}
+The insertion adds one $44$ and removes $q$ occurrences of $2424$ or $4242$. Indeed, each occurrence consists of $242$ with a four on one side, and the first and last letters of the modified intervening word are unchanged. Since all double fours can be compressed independently, \eqref{eq:insert} suffices.
+
+In degrees six and seven the edge supports lie in intervals of length at most fourteen by \eqref{eq:list} and \eqref{eq:compositions}. Thus a contributing word in \eqref{eq:gap-sum} has sum at most thirteen. It contains at most two copies of $2$, since $2+4+2+4+2=14$. The changes in $p,k$ and the counts of words without a $2$ are independent of the neighbors.
+
+A word with just one $2$ consists of a suffix to its left and a prefix to its right, separated by that $2$. The only new suffix or prefix is $44$. Beyond $244$ or $442$ there is room for at most one more gap, giving $a244$ or $442b$ if the sum permits. For a word containing two copies of $2$, consider the interval between them. If it is the modified interval, $242$ becomes $2442$. Only $242$ can extend to either side, by one gap on just one side, so we lose $a242$ and $242b$. For any other interval a change would require both new fours on one side, giving sum at least $8+8$. Counting each word at its first $2$ also covers a period with a single $2$, since the neighboring intervals may be periodic copies of the same interval.
+
+Set $J_Q=J_7+4J_6$. For either $J=J_6$ or $J=J_Q$ the part of the change depending on the neighbors is therefore
+\[
+ J(a244)-J(a242)+J(442b)-J(242b).
+\]
+All four words have sum at least eleven. The terms with support of diameter at least eleven in $S_6$ and $Q$ are, respectively,
+\[
+ R_{12}+R_{14},\qquad R_{14}+4R_{12}+2\sum_{r=1}^4[0,r,r+1,6]_2.
+\]
+At spacing two, such a diameter requires at least six parts in \eqref{eq:compositions}. All ones give $R_{12}$ or $R_{14}$. With six parts summing to seven, a two at either end shortens the support, while each internal two has weight two. Among the paths at $t_1$ only $t_1^2 R_{14}$ contributes at these diameters. Its contribution $-4R_{14}$ to $S_7$ cancels against the term from $4S_6$.
+
+These supports are invariant as a family under reflection. Of the four words below only $3242$ fits the supports $[0,12)\setminus[2r,2r+2)$. Its interior marks at $3,5,9$ give $4,4,-4,4$ before multiplication by two. Adding the interval contributions gives
+\[
+\begin{array}{c|rrrr}
+ w&3242&4242&3244&4244\\\hline
+ J_6(w)&-16&-8&-4&0\\
+ J_Q(w)&-12&-8&-4&0
+\end{array}
+\]
+and the same values for reversed words. Thus each side contributes $12$ or $8$ for $S_6$ according as the neighbor is $3$ or $4$, and $8$ for $Q$ in either case. Hence $\delta S_6+4q$ and $\delta Q$ are constant.
+
+\emph{Determination of the constants.}
+Take the insertion $24\to244$, with $q=2$. For $24$ the reduced sequence $y$ alternates with period two, giving $S_6=8$ and $Q=0$. For $244$ the marks are $0,2,6$ modulo ten. Since $x_{i+10}=-x_i$, we use $D_t(x,20)/2$ and correlations over ten sites.
+
+For spacing $j$ set $\xi_i=\exp g_j(t,x,i)$. By \eqref{eq:quotient},
+\[
+ \begin{pmatrix}1&-t x_i x_{i+j}\\1&0\end{pmatrix}
+ \binom{\xi_i}{1}=\xi_i\binom{\xi_{i+j}}{1}.
+\]
+Multiply along each orbit of addition by $j$ modulo ten, with the last matrix on the left. Since $\xi_{i+10}=\xi_i$, the eigenvalue tending to one is the product of the $\xi_i$ on the orbit. If the product has trace $\mathcal T$ and determinant $\theta$, the quadratic formula gives $\log\mathcal T-\theta/\mathcal T^2+O(\theta^2)$ for the sum of $g_j$ on the orbit. Multiplication gives
+\[
+\begin{array}{c|cc}
+ j&\text{trace}&\text{determinant}\\\hline
+ 1&\mathcal T_1=1+4t+5t^2+4t^3+5t^4&-t^{10}\\
+ 2\ \text{(each orbit)}&\mathcal T_2=1+t+t^2&-t^5
+\end{array}
+\]
+Also $(R_1,R_2,R_5,R_7,R_{10},R_{14})=(-4,-2,0,-4,-10,6)$. The coefficients of $t_1$ and $t_1^2$ from $30\log(1+t_1)$ and the paths at $t_1$ are $30+5R_1+2R_5+R_7=6$ and $25+5R_2+2R_{10}+R_{14}=1$. Hence
+\[
+ \frac{D_t(x,20)}2\equiv-2\log\frac{\mathcal T_1\mathcal T_2}{(1+t)^5}-\frac{2t^5}{\mathcal T_2^2}+6t_1+t_1^2
+ \equiv8t^7\pmod{t^8},
+\]
+using $\mathcal T_1\mathcal T_2/(1+t)^5\equiv1+3t^3-6t^4+8t^5-5t^6-10t^7$ modulo $t^8$. This gives $\delta S_6=-8$ and $\delta Q=8$, proving \eqref{eq:insert}.
+\end{proof}
+
+\subsection{A uniform bound for the Taylor polynomial}
+Call a sign word or sequence \emph{admissible} if it contains no constant triple, no alternating word of length five and no string of successive marked edges with gaps
+\[
+ 22,\quad33,\quad232,\quad434,\quad44,\quad2424,\quad4242.
+\]
+Both endpoint edges must lie inside the word. Gaps of sum $r$ occupy $r+2$ signs, so every violation fits in a window of fifteen signs. When $S_1=\cdots=S_5=0$, Lemma~\ref{lem:high} gives
+\[
+ t^6S_6+t^7S_7=4t^6(1-4t)(N_{2424}+N_{4242})+8t^7N_{44}.
+\]
+Thus a periodic sequence is admissible exactly when $S_1=\cdots=S_7=0$, by \eqref{eq:low}.
+
+For $x$ of period $p$, let $\Delta$ count the sites per period where the window of fifteen signs ending there is inadmissible. We claim
+\begin{equation}\label{eq:polybound}
+ \sum_{n=1}^7t^nS_n\ge\Delta t^7.
+\end{equation}
+Indeed, $L_n$ depends only on the last $1+\max(2n,7\lfloor n/3\rfloor)\le15$ signs for $n\le7$. Regard each window as an edge from its prefix of length fourteen to its suffix of that length. Split the closed walk for $x$ at repeated vertices into simple cycles. Each represents a periodic sequence of period at most $2^{14}$. Both sides of \eqref{eq:polybound} are additive, so it suffices to treat one such cycle.
+
+On an admissible cycle both sides vanish. If the first nonzero coefficient has degree $n\le6$, then $S_n\ge4$ by the counts above. Each later coefficient through degree seven has modulus at most $2^{14}\cdot11\cdot5^7<2^{34}$. The left side is at least
+\[
+ t^n\left(4-\frac{2^{34}t}{1-t}\right)\ge t^n\ge2^{14}t^7.
+\]
+If the first nonzero coefficient has degree seven, only $44$ can violate admissibility. Each occurrence occupies ten signs and lies in six windows, counted with multiplicity. By \eqref{eq:high}, $\Delta\le6N_{44}\le S_7$.
+
+\subsection{Closing intervals and induction on the period}
+Let $x|_I$ be admissible on an integer interval $I=[L,R]$ of length at least $24$. List the internal marked edges as $m_0<\cdots<m_{k-1}$. Since five alternating signs are forbidden, $m_0\le L+3$ and $m_{k-1}\ge R-4$. Hence $k\ge5$ and $I_0=[m_0,m_{k-1}+1]$ omits at most six sites of $I$.
+
+The finite gaps also satisfy \eqref{eq:gap-bits}. Indeed, the exclusion of $22,33,44,232,434$ forces twos and fours to alternate after deleting threes. Choose the initial bit to match the first change. As before, the absence of $33,2424,4242$ means that $y_i=(2b_i-1)s$, $0\le i<k$, has no constant triple or alternating word of length five. Extend the first and last constant runs to length two if needed. If their signs agree, insert a run of length two of the opposite sign between them. This adds at most four signs. The resulting cyclic word has neither forbidden pattern, since any alternating word crossing a new junction between two runs of length two has length at most two.
+
+Its image $x'$ under $E_s$ is admissible by \eqref{eq:gap-bits}. Translate the blocks to preserve the original marks on $I_0$ and choose $s$ to match $x$ at $m_0$. Then $x'=x$ throughout $I_0$, including the last site if $b_{k-1}=1$, since the next block begins with $s$. As $|I_0|=3k-1+b_{k-1}-b_0$, the resulting period $p'$ satisfies
+\begin{equation}\label{eq:close}
+ |I_0|\le3k\le p'\le3k+12\le |I_0|+14.
+\end{equation}
+
+\begin{proposition}\label{prop:path}
+Both assertions of \eqref{eq:pathgoal} hold. For every $p$-periodic $x$,
+\[
+ D_t(x,p)\ge\Delta t^7(1-24\cdot2^{28}t)\ge\tfrac{13}{16}\Delta t^7.
+\]
+\end{proposition}
+\begin{proof}
+We prove strict positivity and the bound by strong induction on $p$, simultaneously for $0<t\le2^{-35}$. Every admissible sequence of period less than $3p$ reduces by \eqref{eq:gap-bits} and \eqref{eq:decimation} to a period less than $p$ at $t_1$. Its sum is positive by induction. This settles the admissible case at length $p$.
+
+If $\Delta>0$, the sites with admissible windows form at most $\Delta$ maximal intervals around the circle. On each such interval $I$, the word $x|_I$ is admissible, since any violation would be detected at its last site. For $|I|\le23$ the remainder sum is at least $-23B$ by \eqref{eq:path-tail}. Otherwise $p\ge25$ and the admissible extension above has period $p'\le p-1+14<2p$. Hence $D_t(x',p')>0$. Its Taylor polynomial through degree seven sums to zero, so the remainder sum over a period containing $I_0$ is positive. Restricting to $I_0$ lowers the sum by at most $14B$ by \eqref{eq:close}. Replacing $x'$ by $x$ there changes the sum by at most $B$ by \eqref{eq:path-tail}. The omitted sites of $I$ contribute at least $-6B$, giving a lower bound of $-21B$ on $I$.
+
+Including the other $\Delta$ sites, we obtain $D_t(x,p)\ge\Delta t^7-24\Delta B>0$ by \eqref{eq:polybound}. This includes $p=1$. Finally, apply $E_+$ successively $r$ times to a one-letter period. By \eqref{eq:decimation} the sum over the resulting period of length $3^r$ equals the one-site sum at $t_r$. This stays bounded by the coefficient estimates. Division by $3^r$ proves the infimum assertion.
+\end{proof}

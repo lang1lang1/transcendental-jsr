@@ -1,0 +1,109 @@
+\input{preamble}
+\hypersetup{pdftitle={Transcendental joint spectral radii and rational counterexamples to the finiteness conjecture},
+  pdfauthor={Zecheng Li}}
+\title[Joint spectral radii and the finiteness conjecture]{Transcendental joint spectral radii and\\ rational counterexamples to the finiteness conjecture}
+\author{Zecheng Li}
+\makeatletter
+\renewcommand{\@setauthors}{%
+  \par\bigskip
+  \begingroup\centering
+  \normalsize\authors\par
+  \smallskip
+  \small China University of Geosciences (Beijing)\par
+  \href{mailto:li_zecheng@email.cugb.edu.cn}{\texttt{li\_zecheng@email.cugb.edu.cn}}\par
+  \endgroup}
+\makeatother
+\begin{document}
+\begin{abstract}
+We construct two strictly positive integer matrices of order $2\,239\,488$ and determinant one whose joint spectral radius is transcendental. This answers a question of Jungers and disproves the finiteness conjecture for rational matrices. The joint spectral radius is $\Phi(196418)^{27}$, where $\Phi$ is the normalized B\"ottcher coordinate of $X^3+X$ at infinity. We prove this formula by induction on the period using an identity for matchings on paths. We also construct a pair of binary matrices of determinant one with the same joint spectral radius. This pair lacks the finiteness property even though every sufficiently long product is strictly positive. Varying an integer parameter gives infinitely many joint spectral radii that are multiplicatively independent modulo the nonzero algebraic numbers.
+\end{abstract}
+\maketitle
+
+\section{Algebraicity and the finiteness property}
+Let $\mathcal A$ be a nonempty finite set of square matrices of the same order. Its joint spectral radius, introduced by Rota and Strang~\cite{RS}, is
+\[
+ \jsr(\mathcal A)=\lim_{n\to\infty}\max_{A_1,\ldots,A_n\in\mathcal A}
+                   \|A_n\cdots A_1\|^{1/n}.
+\]
+The limit exists by submultiplicativity and is independent of the operator norm by equivalence of norms. We write $\rho(A)$ for the spectral radius of a matrix $A$ and $\jsr(A,B)$ for $\jsr(\{A,B\})$.
+
+Jungers asked whether $\jsr(\mathcal A)$ must be algebraic for rational matrices~\cite[\S4.4, p.~94]{Thesis}. This is the first part of Open Question~7 in his monograph~\cite[\S4.4]{Jungers}, also listed as MF-10~\cite{MF} and OP-00163~\cite{OP}. We give a negative answer.
+
+Throughout the paper, $f(X)=X^3+X$. We write $f^{\circ k}$ for the $k$th iterate, with $f^{\circ 0}$ the identity. For real $z>2$ put
+\[
+ \Phi(z)=\lim_{k\to\infty}\big(f^{\circ k}(z)\big)^{1/3^k}.
+\]
+The limit exists by \eqref{eq:K} below. It agrees with the B\"ottcher coordinate of $f$ normalized by $\Phi(z)/z\to1$ as $z\to\infty$.
+
+\begin{theorem}\label{thm:path}
+There exist two matrices $P_+(X),P_-(X)$ of order $d=2\,239\,488$ with entries in $\Z[X]$ and determinant one. For every positive integer $c$, the matrices $P_+(c)$ and $P_-(c)$ have strictly positive entries and satisfy
+\begin{equation}\label{eq:target}
+ \jsr(P_+(c),P_-(c))=\Phi(196418c)^{27}.
+\end{equation}
+This number is transcendental for every such $c$.
+\end{theorem}
+
+We write $\kappa=196418$ and $\Lambda(c)=\Phi(\kappa c)^{27}$ throughout.
+
+A set $\mathcal A$ has the \emph{finiteness property} if $\rho(A_n\cdots A_1)^{1/n}=\jsr(\mathcal A)$ for some $n\ge1$ and $A_i\in\mathcal A$~\cite{LW}. Hare, Morris, Sidorov and Theys~\cite{Hare} gave an explicit pair of real $2\times2$ matrices without this property. For rational matrices, $\rho(A_n\cdots A_1)^{1/n}$ is algebraic because the eigenvalues of the product and their moduli are algebraic. Thus every pair in Theorem~\ref{thm:path} is a counterexample to the finiteness conjecture for rational matrices.
+
+Jungers and Blondel~\cite[Theorem~1]{JB} proved that all finite sets of nonnegative rational matrices have the finiteness property if and only if all pairs of binary matrices do. Corollary~\ref{cor:binary} gives binary counterexamples to Conjecture~4.1 of~\cite{Jungers}. Since $\{0,1\}\subset\{-1,0,1\}$, these examples answer Open Questions~5 and~6 of~\cite[\S4.4]{Jungers} in the negative.
+
+The second part of Open Question~7 asks about the connection with a theorem of Kozyakin~\cite[Theorem~1]{Kozyakin}. He proved that the set of pairs of real $2\times2$ matrices satisfying $\jsr(A,B)<1$ is not semialgebraic. See also Ahmadi and Jungers~\cite[\S2]{AJ}. This property of the stability region does not determine the arithmetic nature of the value at a given rational pair.
+
+\subsection*{Outline of the proof}
+We assign signs to the vertices of a path and sum the weights of its matchings. When two residue classes modulo three carry fixed opposite signs, we can eliminate both classes exactly. The remaining path has parameter $f(z)$ in place of $z$. Iteration suggests the value in \eqref{eq:target}. The main step is to bound the growth for arbitrary choices of signs.
+
+We combine five families of paths and expand a logarithmic difference through degree seven. We mark edges joining equal signs and express the coefficients in terms of the gaps between marks. If all seven coefficients vanish, the gaps determine a reduction from period $p$ to period $p/3$. On a long interval satisfying the same local restrictions, we discard at most six sites and extend the remaining word to a periodic sequence. This gives a lower bound for the sum of the remainders independent of the length of the interval.
+
+Sections~\ref{sec:paths} and~\ref{sec:induction} establish the estimates for words. Section~\ref{sec:realization} constructs the matrices and proves \eqref{eq:target}. Section~\ref{sec:special} gives a direct proof of transcendence. Sections~\ref{sec:lift} and~\ref{sec:relations} give the binary matrices and classify the multiplicative relations among the values in \eqref{eq:target}.
+
+\input{paths}
+\input{certificate}
+\input{realization}
+\input{coordinates}
+\input{binary_pair}
+\input{relations}
+
+\section{Formal verification and scope}\label{sec:verification}
+The accompanying Lean~4 project formulates the algebraicity question for every positive dimension and every nonempty finite set of rational matrices. It proves that the maximum of the $n$th roots of the Euclidean operator norms of all products of length $n$ converges to the joint spectral radius. For $c=1$, the declaration \texttt{JSR.op00163\_limit} gives a two-element set for which this limit is $\Lambda(1)$ and proves that no nonzero polynomial in $\Z[X]$ vanishes at the limit.
+
+\smallskip
+\begin{center}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+Statement & Lean declaration\\
+\midrule
+Theorem~\ref{thm:path}, polynomial pair & \texttt{JSR.Paper.path}\\
+Negative answer to OP-00163 & \texttt{JSR.Paper.negative}\\
+Failure of the finiteness property & \texttt{JSR.no\_finiteness}\\
+Lemma~\ref{lem:path-step}, exact reduction & \texttt{JSR.Path.decimation}\\
+Lemma~\ref{lem:low}, low coefficients & \texttt{JSR.Gap.S\_three}, \texttt{JSR.Gap.S\_four}, \texttt{JSR.Gap.S\_five}\\
+Lemma~\ref{lem:high}, insertion argument & \texttt{JSR.Gap.high\_by\_insertion}\\
+Proposition~\ref{prop:path}, period bound & \texttt{JSR.Paper.prop\_path}\\
+Proposition~\ref{prop:path}, infimum zero & \texttt{JSR.Paper.infimum}\\
+Lemma~\ref{lem:special}, transcendence & \texttt{JSR.phi\_transcendental}\\
+Corollary~\ref{cor:binary}, binary pair & \texttt{JSR.Binary.Ordered.exists\_binary\_pair}\\
+Theorem~\ref{thm:ind}, independence & \texttt{JSR.Relations.independent}\\
+Corollary~\ref{cor:relations}, all relations & \texttt{JSR.Relations.relations}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\smallskip
+
+The formal proof of Theorem~\ref{thm:path} uses the insertion $242\to2442$ and the periodic extension on $I_0$ from Section~\ref{sec:induction}. For the analytic estimates it uses real contraction and bounds on sums of absolute values of coefficients. For Theorem~\ref{thm:ind} it gives a direct multivariate auxiliary polynomial argument for this cubic in place of the appeal to Xie's theorem.
+
+The Lean kernel checks the formal declarations. The correspondence between those declarations and the mathematical exposition requires human review. The repository includes a guide to the differences and instructions for replaying the proofs.
+
+\medskip
+\noindent\textbf{Contributions and availability.}
+Zecheng Li directed the investigation and specified the questions. OpenAI Codex assisted with the mathematical construction, the proofs, the Lean implementation, the verification scripts and the exposition. This is a preprint. Source and verification materials are available at \url{https://github.com/lang1lang1/transcendental-jsr}
+
+\begingroup
+\small\raggedright
+\phantomsection\pdfbookmark[1]{References}{references}
+\bibliographystyle{plain}
+\bibliography{references}
+\endgroup
+\end{document}

@@ -1,0 +1,70 @@
+\section{Multiplicative relations}\label{sec:relations}
+The map $T$ on the positive integers defined by
+\[
+ T(c)=c(1+\kappa^2c^2)
+\]
+satisfies $\kappa T(c)=f(\kappa c)$ and $\Lambda(T(c))=\Lambda(c)^3$. We show that this identity accounts for all multiplicative relations modulo the group $\overline{\Q}^{\,\times}$ of nonzero algebraic numbers. Write $\mathcal O_T(c)=\{T^{\circ n}(c):n\ge0\}$ for the forward orbit of $c$.
+
+\begin{theorem}\label{thm:ind}
+Let $c_1,\ldots,c_L$ be positive integers such that the orbits $\mathcal O_T(c_i)$ are pairwise disjoint. If $n_1,\ldots,n_L\in\Z$, then
+\[
+ \prod_{i=1}^L\Lambda(c_i)^{n_i}\in\overline{\Q}^{\,\times}
+ \quad\Longrightarrow\quad n_1=\cdots=n_L=0.
+\]
+In particular, the numbers $\Lambda(c)$ for $c\equiv2\pmod5$ are multiplicatively independent modulo $\overline{\Q}^{\,\times}$.
+\end{theorem}
+\begin{proof}
+We apply Xie's theorem on products of B\"ottcher coordinates~\cite[Theorem~1.10]{Xie} over $\Q$ at the real place. The polynomial $f$ is nonexceptional in the sense of that theorem. Indeed, an exceptional polynomial has algebraic B\"ottcher coordinates by \cite[Corollary~4.8 and Remark~4.10]{Xie}, whereas we proved that $\Phi$ is transcendental over $\C(X)$ in Section~\ref{sec:special}.
+
+Choose an integer $n_0\ge0$ so large that all $Z_i=f^{\circ n_0}(\kappa c_i)$ lie in the neighborhood of infinity required by Xie's theorem. This is possible since each of these orbits tends to infinity. We have $\Phi(Z_i)=\Phi(\kappa c_i)^{3^{n_0}}$. Since $\Lambda(c_i)^{3^{n_0}}=\Phi(Z_i)^{27}$, we may replace $\Lambda(c_i)$ by $\Phi(Z_i)$ in the assertion.
+
+Applied to $L$ copies of the same cubic, Xie's theorem gives a partition $\mathfrak B$ of $\{1,\ldots,L\}$ and positive integer weights $m_i$ such that
+\[
+ \prod_{i=1}^L\Phi(Z_i)^{n_i}\in\overline{\Q}^{\,\times}
+ \quad\Longleftrightarrow\quad
+ \sum_{i\in B}m_i n_i=0\quad\text{for every }B\in\mathfrak B.
+\]
+Every such algebraic product is a root of unity, hence equals one by positivity. If $i$ and $j$ are distinct indices in one block, take $n_i=m_j$, $n_j=-m_i$ and all other exponents zero. This gives
+\begin{equation}\label{eq:twopowers}
+                  \Phi(X_0)^a=\Phi(Y_0)^b
+\end{equation}
+for positive integers $a,b$ and integers $X_0,Y_0$ on the two corresponding $f$-orbits. By positivity we may divide $a,b$ by their greatest common divisor. The functional equation absorbs each factor of three in either exponent by advancing the corresponding point one step along its orbit. Thus $\gcd(a,b)=1$ and $3\nmid ab$.
+
+We determine the first negative power in the Laurent expansion of $\Phi(X)^k$ for any positive integer $k$ with $3\nmid k$. By \eqref{eq:boettcher},
+\[
+ \left(\frac{\Phi(X)}{X}\right)^k=
+ \prod_{j\ge0}(1+\tau^{\circ j}(t))^{k/3^{j+1}},\qquad t=X^{-2}.
+\]
+All coefficients of this power series in $t$ are nonzero. To see this, let $v_3$ denote the $3$-adic valuation normalized by $v_3(3)=1$. In degree $h$ the contribution of the factor $j=0$ alone is $\binom{k/3}{h}$, of valuation $-h-v_3(h!)$. Every other contribution uses binomial indices $k_j\ge0$ with $\sum_{j\ge0}3^jk_j\le h$ and $k_j>0$ for some $j>0$. The series $\tau^{\circ j}(t)$ has integer coefficients and order $3^j$. Hence the valuation of each such contribution is at least
+\[
+ -\sum_{j\ge0}(j+1)k_j-\sum_{j\ge0}v_3(k_j!)>-h-v_3(h!),
+\]
+since $j+1<3^j$ for $j>0$ and $\prod_j k_j!$ divides $h!$. The unique term of least valuation cannot cancel. It follows that
+\begin{equation}\label{eq:laurent}
+ \Phi(X)^k=Q_k(X)+\sigma_k X^{-\epsilon_k}+O(X^{-\epsilon_k-2}),\qquad
+ \epsilon_k=\begin{cases}1&k\text{ odd},\\2&k\text{ even},\end{cases}
+\end{equation}
+where $Q_k\in\Q[X]$ is the polynomial part and $\sigma_k\ne0$.
+
+Set $X_n=f^{\circ n}(X_0)$ and $Y_n=f^{\circ n}(Y_0)$. The functional equation gives $\Phi(X_n)^a=\Phi(Y_n)^b$ for all $n$. Equation~\eqref{eq:laurent} gives $Q_a(X_n)-Q_b(Y_n)\to0$. These rational numbers have bounded denominators because $X_n,Y_n$ are integers. Thus $Q_a(X_n)=Q_b(Y_n)$ eventually. The remainders in \eqref{eq:laurent} are then equal and nonzero. Taking logarithms of their absolute values and dividing by $3^n$ gives, in the limit,
+\[
+ \epsilon_a\log\Phi(X_0)=\epsilon_b\log\Phi(Y_0).
+\]
+Together with \eqref{eq:twopowers}, this yields $a/b=\epsilon_a/\epsilon_b$. The ratios $1/2$ and $2$ are impossible, since $a,b$ are coprime and $Q_1(X)=X$ and $Q_2(X)=X^2+2/3$ cannot agree at integer arguments. Hence $a=b=1$ and $X_n=Y_n$ eventually. This contradicts disjointness of the two orbits. Every block is therefore a singleton, proving the implication.
+
+Finally $\kappa\equiv3\pmod5$, so $\kappa c\equiv1\pmod5$ for $c\equiv2\pmod5$, whereas $f(\mathbb F_5)=\{0,2,3\}$. Since $f$ is injective on the positive reals, an intersection of two distinct such orbits would make one starting point a positive iterate of the other. The congruence excludes this possibility.
+\end{proof}
+
+\begin{samepage}
+\begin{corollary}\label{cor:relations}
+Let $c_1,\ldots,c_L$ be positive integers. Put $i\sim j$ if $\mathcal O_T(c_i)\cap\mathcal O_T(c_j)\ne\varnothing$. For each equivalence class $B$, let $c_B=\min_{i\in B}c_i$. For $i\in B$ write $c_i=T^{\circ h_i}(c_B)$ with $h_i\ge0$. For integers $n_1,\ldots,n_L$ we have
+\[
+ \prod_{i=1}^L\Lambda(c_i)^{n_i}\in\overline{\Q}^{\,\times}
+ \quad\Longleftrightarrow\quad
+ \sum_{i\in B}3^{h_i}n_i=0\quad\text{for every class }B.
+\]
+\end{corollary}
+\end{samepage}
+\begin{proof}
+Intersecting orbits share a common tail, so $\sim$ is an equivalence relation. Injectivity of $T$ and the inequality $T(c)>c$ imply that each $c_i$ in the class of $c_B$ is an iterate of $c_B$ with a unique exponent $h_i$. Thus $\Lambda(c_i)=\Lambda(c_B)^{3^{h_i}}$. The orbits of the class minima are pairwise disjoint, so Theorem~\ref{thm:ind} gives the equivalence.
+\end{proof}
