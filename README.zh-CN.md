@@ -43,7 +43,7 @@ lake env lean lean/Referee.lean
 lake env leanchecker --fresh -v JSR
 ```
 
-项目将 Lean 和 Mathlib 固定在 4.34.1 版。两个审计文件检查形式化命题、证明依赖与公理。最后一条命令使用已编译的模块，在空内核环境中重放 `JSR` 及其全部导入依赖。详见 [Lean 项目说明](lean/README.md)。
+项目将 Lean 和 Mathlib 固定在 4.35.0 版。两个审计文件检查形式化命题、证明依赖与公理。最后一条命令使用已编译的模块，在空内核环境中重放 `JSR` 及其全部导入依赖。详见 [Lean 项目说明](lean/README.md)。
 
 ## 编译论文
 

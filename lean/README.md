@@ -35,7 +35,7 @@ lake env lean lean/Audit.lean
 lake env lean lean/Referee.lean
 ```
 
-Lean and Mathlib use release `v4.34.1`. The [Lake manifest](../lake-manifest.json) pins Mathlib to `d13f23b723b8a846827a245b89c10fc7d3f11612` and records the transitive revisions. Keep that manifest in place. The Lake library root is [JSR.lean](JSR.lean). The source and the pinned Lean dependencies suffice for the proofs.
+Lean and Mathlib use release `v4.35.0`. The [Lake manifest](../lake-manifest.json) pins Mathlib to `56a005855ea17e0b0958f73ec801ae140b0a1679` and records the transitive revisions. Keep that manifest in place. The Lake library root is [JSR.lean](JSR.lean). The source and the pinned Lean dependencies suffice for the proofs.
 
 [Audit.lean](Audit.lean) runs `#print axioms` on the endpoints and key intermediate theorems. The expected dependencies are subsets of `propext`, `Classical.choice` and `Quot.sound`. An axiom report concerns logical dependencies. Inspect the statement as well, especially the parameters of intermediate lemmas.
 

@@ -43,7 +43,7 @@ lake env lean lean/Referee.lean
 lake env leanchecker --fresh -v JSR
 ```
 
-The project pins Lean and Mathlib to version 4.34.1. The two audit files check statements, proof dependencies and axioms. The last command replays the entire import closure of `JSR` in an empty Lean kernel environment using the compiled modules. See [Lean instructions](lean/README.md) for details.
+The project pins Lean and Mathlib to version 4.35.0. The two audit files check statements, proof dependencies and axioms. The last command replays the entire import closure of `JSR` in an empty Lean kernel environment using the compiled modules. See [Lean instructions](lean/README.md) for details.
 
 ## Build the preprint
 
