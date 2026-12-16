@@ -1,3 +1,8 @@
+[submission]
+problems = ["OP-00163"]
+
+[lean]
+toolchain = "leanprover/lean4:v4.34.1"
 entry_modules = ["JSR"]
 
 [[statements]]
