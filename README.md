@@ -2,6 +2,8 @@
 
 **Zecheng Li** · China University of Geosciences (Beijing) · [li_zecheng@email.cugb.edu.cn](mailto:li_zecheng@email.cugb.edu.cn)
 
+**Preprint** · Zenodo v1.0 · 16 December 2026 · [DOI 10.5281/zenodo.25294710](https://doi.org/10.5281/zenodo.25294710) · [Verified Lean source at `538b452`](https://github.com/lang1lang1/transcendental-jsr/tree/538b4520862c3e87da1097e07142d91dfa40efb8/lean)
+
 [Preprint (PDF)](paper/transcendental-jsr.pdf) · [LaTeX](paper/core.tex) · [中文导读](README.zh-CN.md) · [Paper to Lean](audit/README.md) · [Verification record](audit/replay.txt)
 
 Must the joint spectral radius of a nonempty finite set of rational matrices be algebraic? Theorem 1 answers [OP-00163](https://clopen.solutions/OP-00163/) and [MF-10](https://github.com/ajt60gaibb/OpenProblemsInNLA/tree/main/matrix-functions-and-stability/MF-10) in the negative. Two strictly positive integer matrices of order $2\,239\,488$ and determinant one suffice.

@@ -2,6 +2,8 @@
 
 **李泽成** · 中国地质大学（北京） · [li_zecheng@email.cugb.edu.cn](mailto:li_zecheng@email.cugb.edu.cn)
 
+**预印本** · Zenodo v1.0 · 2026 年 12 月 16 日 · [DOI 10.5281/zenodo.25294710](https://doi.org/10.5281/zenodo.25294710) · [已验证的 Lean 源码（`538b452`）](https://github.com/lang1lang1/transcendental-jsr/tree/538b4520862c3e87da1097e07142d91dfa40efb8/lean)
+
 [预印本（PDF）](paper/transcendental-jsr.pdf) · [LaTeX 源码](paper/core.tex) · [English](README.md) · [论文与 Lean 对照](audit/README.md) · [验证记录](audit/replay.txt)
 
 任意非空有限有理矩阵族的联合谱半径一定是代数数吗？定理 1 对 [OP-00163](https://clopen.solutions/OP-00163/) 和 [MF-10](https://github.com/ajt60gaibb/OpenProblemsInNLA/tree/main/matrix-functions-and-stability/MF-10) 给出否定答案。仅需两个 $2\,239\,488$ 阶整数矩阵，二者的每个元素都严格为正，行列式均为一。
