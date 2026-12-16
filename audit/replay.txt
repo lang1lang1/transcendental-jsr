@@ -1,4 +1,33 @@
 Transcendental joint spectral radii and rational counterexamples to the finiteness conjecture
+Verification record for commit b7e6aaafc28b9f5038c1f4c85372c31bbdcdd25d
+
+Environment
+  Windows x86_64
+  Lean 4.35.0
+  Mathlib v4.35.0 at 56a005855ea17e0b0958f73ec801ae140b0a1679
+  Dependency revisions in lake-manifest.json
+
+Commands and results from the repository root
+
+  lake build
+  Passed. Fresh build of the JSR modules using the Mathlib cache.
+
+  lake env lean lean/Audit.lean
+  Passed. Of 270 reports, 268 used propext, Classical.choice and Quot.sound.
+  The other two used propext alone.
+
+  lake env lean lean/Referee.lean
+  Passed. Checked 3,731 declarations (3,143 theorems) from 132 JSR modules.
+  All axiom sets are subsets of {propext, Classical.choice, Quot.sound}.
+  The 25 compiler-generated partial implementations have safe counterparts
+  and are absent from the checked types and bodies.
+  Checked manuscript dependencies of JSR.Paper.negative.
+  Checked manuscript dependencies of JSR.Binary.Ordered.exists_binary_pair.
+
+  lake env leanchecker --fresh -v JSR
+  replaying JSR with --fresh
+  Exit code 0. Elapsed time 00:05:39.
+
 Verification record for the Lean sources included in commit 538b452
 
 Environment
