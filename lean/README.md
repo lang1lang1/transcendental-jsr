@@ -25,21 +25,21 @@ Read [`JSR.op00163_limit`](JSR/Statement.lean) for the two-element rational set,
 
 ## Reproduction
 
-Use Git and [Elan](https://github.com/leanprover/elan) or the exact Lean distribution specified in [lean-toolchain](lean-toolchain). Run these commands from this directory. The first build needs access to the public dependencies. With the pinned cache already installed, omit `lake exe cache get`. Lake reuses up-to-date modules.
+Use Git and [Elan](https://github.com/leanprover/elan) or the exact Lean distribution specified in [lean-toolchain](../lean-toolchain). Run these commands from the repository root. The first build needs access to the public dependencies. With the pinned cache already installed, omit `lake exe cache get`. Lake reuses up-to-date modules.
 
 ```sh
 lean --version
 lake exe cache get
 lake build
-lake env lean Audit.lean
-lake env lean Referee.lean
+lake env lean lean/Audit.lean
+lake env lean lean/Referee.lean
 ```
 
-Lean and Mathlib use release `v4.34.1`. The [Lake manifest](lake-manifest.json) pins Mathlib to `d13f23b723b8a846827a245b89c10fc7d3f11612` and records the transitive revisions. Keep that manifest in place. The Lake library root is [JSR.lean](JSR.lean). The source and the pinned Lean dependencies suffice for the proofs.
+Lean and Mathlib use release `v4.34.1`. The [Lake manifest](../lake-manifest.json) pins Mathlib to `d13f23b723b8a846827a245b89c10fc7d3f11612` and records the transitive revisions. Keep that manifest in place. The Lake library root is [JSR.lean](JSR.lean). The source and the pinned Lean dependencies suffice for the proofs.
 
 [Audit.lean](Audit.lean) runs `#print axioms` on the endpoints and key intermediate theorems. The expected dependencies are subsets of `propext`, `Classical.choice` and `Quot.sound`. An axiom report concerns logical dependencies. Inspect the statement as well, especially the parameters of intermediate lemmas.
 
-[Referee.lean](Referee.lean) checks statements in Lean and Mathlib vocabulary, the axiom dependencies of all project declarations and the proof dependencies of the manuscript endpoints. Run it from this directory so that the module coverage check sees `JSR/`.
+[Referee.lean](Referee.lean) checks statements in Lean and Mathlib vocabulary, the axiom dependencies of all project declarations and the proof dependencies of the manuscript endpoints. Run it from the repository root so the module coverage check sees `lean/JSR/`.
 
 For a kernel replay of the entire import closure, including the imported Lean and Mathlib declarations, run
 

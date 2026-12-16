@@ -1,5 +1,5 @@
 Transcendental joint spectral radii and rational counterexamples to the finiteness conjecture
-Verification record
+Verification record for the Lean sources included in commit 538b452
 
 Environment
   Windows x86_64
@@ -7,7 +7,8 @@ Environment
   Mathlib v4.34.1 at d13f23b723b8a846827a245b89c10fc7d3f11612
   Dependency revisions in lean/lake-manifest.json
 
-Commands and results from the lean directory
+Commands and results from the lean directory at that revision.
+For the current repository layout, follow audit/README.md.
 
   lake build
   Passed. Incremental build using the installed Mathlib artifacts.

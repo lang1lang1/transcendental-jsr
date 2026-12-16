@@ -31,14 +31,15 @@ $$
 
 ## 复现形式化验证
 
+[clopen.solutions 提交清单](preprint.toml) 将 OP-00163 的否定结论对应到定理 `JSR.Paper.negative`。
+
 安装 Git 和 [Elan](https://github.com/leanprover/elan) 后，在仓库根目录执行
 
 ```sh
-cd lean
 lake exe cache get
 lake build
-lake env lean Audit.lean
-lake env lean Referee.lean
+lake env lean lean/Audit.lean
+lake env lean lean/Referee.lean
 lake env leanchecker --fresh -v JSR
 ```
 

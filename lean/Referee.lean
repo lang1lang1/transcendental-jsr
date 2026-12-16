@@ -2,7 +2,7 @@ import JSR
 
 /-! # Independent statement and axiom checks for the path theorem and MF-10
 
-Run from the project directory with `lake env lean Referee.lean`.
+Run from the project directory with `lake env lean lean/Referee.lean`.
 The types of `Referee.path` and `Referee.negative` use only Lean and Mathlib vocabulary. -/
 
 set_option autoImplicit false
@@ -319,7 +319,7 @@ run_cmd do
       if seen.contains n then throwError "{root} uses the alternative proof {n}"
     logInfo m!"Checked manuscript dependencies of {root}."
   logInfo m!"Compiler implementations outside logical proofs: {generated.toList.length}."
-  for entry in ← ("JSR" : System.FilePath).readDir do
+  for entry in ← ("lean/JSR" : System.FilePath).readDir do
     if entry.path.extension == some "lean" then
       let some stem := entry.path.fileStem | throwError "Missing module name"
       unless modules.contains (.str `JSR stem) do

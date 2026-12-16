@@ -1,0 +1,8 @@
+entry_modules = ["JSR"]
+
+[[statements]]
+label = "Negative answer to OP-00163"
+lean = "JSR.Paper.negative"
+latex = '''There exist a positive integer $d$ and a nonempty finite set $\mathcal{M}\subseteq\mathbb{Q}^{d\times d}$ such that $p(\widehat{\rho}(\mathcal{M}))\ne 0$ for every nonzero polynomial $p\in\mathbb{Z}[X]$.'''
+problem = "OP-00163"
+claim = "disproof"

@@ -38,16 +38,19 @@ Lean obtains the path estimates by real contraction and absolute coefficient bou
 
 The library also contains a telescoping proof of Lemma 4, an extension using complete blocks and a diagonal-first binary construction. [`Referee.lean`](../lean/Referee.lean) checks the actual dependencies of `JSR.Paper.negative` and `JSR.Binary.Ordered.exists_binary_pair` to distinguish the arguments above from these alternatives.
 
+## Verification target for OP-00163
+
+The [submission manifest](../preprint.toml) identifies the claim as a disproof. The Lake target `JSR` imports [`JSR.Paper.negative`](../lean/JSR/PaperProof.lean#L44), whose type is `¬ JSR.AlgebraicityQuestion`. The repository root contains the Lake configuration and the manifest. The source directory is `lean/`.
+
 ## Reproduce the checks
 
-With Git and [Elan](https://github.com/leanprover/elan) installed, run from the repository root. Keep the [toolchain](../lean/lean-toolchain) and [dependency manifest](../lean/lake-manifest.json) pinned.
+With Git and [Elan](https://github.com/leanprover/elan) installed, run from the repository root. Keep the [toolchain](../lean-toolchain) and [dependency manifest](../lake-manifest.json) pinned.
 
 ```sh
-cd lean
 lake exe cache get
 lake build
-lake env lean Audit.lean
-lake env lean Referee.lean
+lake env lean lean/Audit.lean
+lake env lean lean/Referee.lean
 lake env leanchecker --fresh -v JSR
 ```
 

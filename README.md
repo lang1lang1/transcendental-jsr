@@ -31,14 +31,15 @@ For $c=5n+2$ with $n\ge 0$, the joint spectral radii are multiplicatively indepe
 
 ## Reproduce the verification
 
+The [clopen.solutions manifest](preprint.toml) links the disproof of OP-00163 to `JSR.Paper.negative`.
+
 Use Git and [Elan](https://github.com/leanprover/elan). From the repository root, run
 
 ```sh
-cd lean
 lake exe cache get
 lake build
-lake env lean Audit.lean
-lake env lean Referee.lean
+lake env lean lean/Audit.lean
+lake env lean lean/Referee.lean
 lake env leanchecker --fresh -v JSR
 ```
 

@@ -128,7 +128,7 @@ radius of a rational product is algebraic
 
 ## Inspection
 
-Run `lake build` in this directory. Both theorems are available under `JSR`.
+Run `lake build` from the repository root. Both theorems are available under `JSR`.
 
 ```lean
 import JSR

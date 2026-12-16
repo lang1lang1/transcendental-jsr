@@ -1,6 +1,7 @@
 name = "jsr"
 version = "0.1.0"
 defaultTargets = ["JSR"]
+srcDir = "lean"
 
 [leanOptions]
 autoImplicit = false
