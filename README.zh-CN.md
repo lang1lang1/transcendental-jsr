@@ -2,11 +2,24 @@
 
 **李泽成** · 中国地质大学（北京） · [li_zecheng@email.cugb.edu.cn](mailto:li_zecheng@email.cugb.edu.cn)
 
-**预印本** · Zenodo v1.0 · 2026 年 12 月 16 日 · [DOI 10.5281/zenodo.25294710](https://doi.org/10.5281/zenodo.25294710) · [已验证的 Lean 源码（`538b452`）](https://github.com/lang1lang1/transcendental-jsr/tree/538b4520862c3e87da1097e07142d91dfa40efb8/lean)
+**预印本** · Zenodo v1.0 · 2026 年 12 月 16 日 · [DOI 10.5281/zenodo.25294710](https://doi.org/10.5281/zenodo.25294710)
 
 [预印本（PDF）](paper/transcendental-jsr.pdf) · [LaTeX 源码](paper/core.tex) · [English](README.md) · [论文与 Lean 对照](audit/README.md) · [验证记录](audit/replay.txt)
 
-任意非空有限有理矩阵族的联合谱半径一定是代数数吗？定理 1 对 [OP-00163](https://clopen.solutions/OP-00163/) 和 [MF-10](https://github.com/ajt60gaibb/OpenProblemsInNLA/tree/main/matrix-functions-and-stability/MF-10) 给出否定答案。仅需两个 $2\,239\,488$ 阶整数矩阵，二者的每个元素都严格为正，行列式均为一。
+定理 1 用同一对矩阵回答了两个问题。这两个 $2\,239\,488$ 阶整数矩阵的元素严格为正，行列式均为一。它们的联合谱半径是超越数，因而给出了 [MF-10](https://github.com/ajt60gaibb/OpenProblemsInNLA/tree/main/matrix-functions-and-stability/MF-10) 的否定答案。任何非空有限乘积的归一化谱半径都达不到该值，因此这对矩阵也是非负有理矩阵有限性猜想的反例。
+
+## Clopen 投稿记录
+
+两个版本的论文正文相同，每个版本分别申报一个问题及其对应的 Lean 定理。下表列出 2026 年 12 月 17 日的 Clopen 状态。
+
+| 问题 | Clopen 记录 | Lean 定理 | 源码提交 |
+| --- | --- | --- | --- |
+| [OP-00163](https://clopen.solutions/OP-00163/) · 代数性 | [v1](https://clopen.solutions/submissions/transcendental-joint-spectral-radii-and-rational-counterexamples-to-the-finiteness-conjecture/v1/) · Lean verified: disproved | [`JSR.Paper.negative`](https://github.com/lang1lang1/transcendental-jsr/blob/fe6b13c839024fd9954938f96c475368b5c44730/lean/JSR/PaperProof.lean#L44) | [`fe6b13c`](https://github.com/lang1lang1/transcendental-jsr/tree/fe6b13c839024fd9954938f96c475368b5c44730) |
+| [OP-00161](https://clopen.solutions/OP-00161/) · 有限性 | [v2](https://clopen.solutions/submissions/transcendental-joint-spectral-radii-and-rational-counterexamples-to-the-finiteness-conjecture/v2/) · Solution claimed | [`JSR.Paper.op00161`](https://github.com/lang1lang1/transcendental-jsr/blob/393c1190f2930321c8235d31f1116fd8f1b495c8/lean/JSR/OP00161.lean#L9) | [`393c119`](https://github.com/lang1lang1/transcendental-jsr/tree/393c1190f2930321c8235d31f1116fd8f1b495c8) |
+
+两个版本均已通过 Clopen 的 Lean 检查。管理员已确认 v1 的形式化命题与 OP-00163 一致，OP-00161 的命题对应关系仍待确认。v2 源码保留了 v1 的证明，并新增了直接对应 OP-00161 的定理。
+
+## 反例构造
 
 论文构造了一对整系数多项式矩阵。令 $f(x)=x^3+x$，对 $z>2$ 定义规范化 Böttcher 坐标 $\Phi(z)$。对每个正整数 $c$，都有
 
@@ -31,9 +44,7 @@ $$
 
 ## 复现形式化验证
 
-[clopen.solutions 提交清单](preprint.toml) 将 OP-00163 的否定结论对应到定理 `JSR.Paper.negative`。
-
-安装 Git 和 [Elan](https://github.com/leanprover/elan) 后，在仓库根目录执行
+[`main` 分支的提交清单](preprint.toml)和[本地重放记录](audit/replay.txt)对应 v1 的证明。安装 Git 和 [Elan](https://github.com/leanprover/elan) 后，在新克隆的仓库中执行 `git switch --detach fe6b13c` 选取 v1，或执行 `git switch --detach 393c119` 选取 v2。随后在仓库根目录执行以下命令。
 
 ```sh
 lake exe cache get

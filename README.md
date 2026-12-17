@@ -2,11 +2,24 @@
 
 **Zecheng Li** · China University of Geosciences (Beijing) · [li_zecheng@email.cugb.edu.cn](mailto:li_zecheng@email.cugb.edu.cn)
 
-**Preprint** · Zenodo v1.0 · 16 December 2026 · [DOI 10.5281/zenodo.25294710](https://doi.org/10.5281/zenodo.25294710) · [Verified Lean source at `538b452`](https://github.com/lang1lang1/transcendental-jsr/tree/538b4520862c3e87da1097e07142d91dfa40efb8/lean)
+**Preprint** · Zenodo v1.0 · 16 December 2026 · [DOI 10.5281/zenodo.25294710](https://doi.org/10.5281/zenodo.25294710)
 
 [Preprint (PDF)](paper/transcendental-jsr.pdf) · [LaTeX](paper/core.tex) · [中文导读](README.zh-CN.md) · [Paper to Lean](audit/README.md) · [Verification record](audit/replay.txt)
 
-Must the joint spectral radius of a nonempty finite set of rational matrices be algebraic? Theorem 1 answers [OP-00163](https://clopen.solutions/OP-00163/) and [MF-10](https://github.com/ajt60gaibb/OpenProblemsInNLA/tree/main/matrix-functions-and-stability/MF-10) in the negative. Two strictly positive integer matrices of order $2\,239\,488$ and determinant one suffice.
+Theorem 1 gives a single pair of strictly positive integer matrices of order $2\,239\,488$ and determinant one that answers two questions. Their joint spectral radius is transcendental, resolving [MF-10](https://github.com/ajt60gaibb/OpenProblemsInNLA/tree/main/matrix-functions-and-stability/MF-10) in the negative. No nonempty finite product attains it after normalization, so the pair also disproves the finiteness conjecture for nonnegative rational matrices.
+
+## Clopen submissions
+
+Both versions contain the same paper. Each submission identifies one problem and the Lean theorem that disproves it. The table gives the Clopen status on 17 December 2026.
+
+| Problem | Clopen record | Lean declaration | Source commit |
+| --- | --- | --- | --- |
+| [OP-00163](https://clopen.solutions/OP-00163/) · Algebraicity | [v1](https://clopen.solutions/submissions/transcendental-joint-spectral-radii-and-rational-counterexamples-to-the-finiteness-conjecture/v1/) · Lean verified: disproved | [`JSR.Paper.negative`](https://github.com/lang1lang1/transcendental-jsr/blob/fe6b13c839024fd9954938f96c475368b5c44730/lean/JSR/PaperProof.lean#L44) | [`fe6b13c`](https://github.com/lang1lang1/transcendental-jsr/tree/fe6b13c839024fd9954938f96c475368b5c44730) |
+| [OP-00161](https://clopen.solutions/OP-00161/) · Finiteness | [v2](https://clopen.solutions/submissions/transcendental-joint-spectral-radii-and-rational-counterexamples-to-the-finiteness-conjecture/v2/) · Solution claimed | [`JSR.Paper.op00161`](https://github.com/lang1lang1/transcendental-jsr/blob/393c1190f2930321c8235d31f1116fd8f1b495c8/lean/JSR/OP00161.lean#L9) | [`393c119`](https://github.com/lang1lang1/transcendental-jsr/tree/393c1190f2930321c8235d31f1116fd8f1b495c8) |
+
+Both versions passed Clopen's Lean checks. A curator confirmed that the v1 theorem matches OP-00163. Confirmation for OP-00161 is pending. The v2 source retains the v1 proof and adds the theorem for OP-00161.
+
+## The counterexample
 
 The same pair of polynomial matrices works for every positive integer $c$. For $f(x)=x^3+x$ and $z>2$, the formula is
 
@@ -31,9 +44,7 @@ For $c=5n+2$ with $n\ge 0$, the joint spectral radii are multiplicatively indepe
 
 ## Reproduce the verification
 
-The [clopen.solutions manifest](preprint.toml) links the disproof of OP-00163 to `JSR.Paper.negative`.
-
-Use Git and [Elan](https://github.com/leanprover/elan). From the repository root, run
+The [manifest on `main`](preprint.toml) and the [local replay record](audit/replay.txt) cover the v1 proof. To reproduce a specific submission, use Git and [Elan](https://github.com/leanprover/elan). In a fresh clone, run `git switch --detach fe6b13c` for v1 or `git switch --detach 393c119` for v2. Then run the following commands from the repository root.
 
 ```sh
 lake exe cache get
