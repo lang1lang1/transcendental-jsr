@@ -1,5 +1,5 @@
 [submission]
-problems = ["OP-00163"]
+problems = ["OP-00163", "OP-00161"]
 
 [lean]
 toolchain = "leanprover/lean4:v4.35.0"
@@ -10,4 +10,11 @@ label = "Negative answer to OP-00163"
 lean = "JSR.Paper.negative"
 latex = '''There exist a positive integer $d$ and a nonempty finite set $\mathcal{M}\subseteq\mathbb{Q}^{d\times d}$ such that $p(\widehat{\rho}(\mathcal{M}))\ne 0$ for every nonzero polynomial $p\in\mathbb{Z}[X]$.'''
 problem = "OP-00163"
+claim = "disproof"
+
+[[statements]]
+label = "Negative answer to OP-00161 (Corollary 7)"
+lean = "JSR.Binary.Ordered.exists_binary_pair"
+latex = '''For every positive integer $c$ there is a pair of binary matrices $B_+,B_-$ of the same positive order such that $\rho(B_k\cdots B_1)^{1/k}<\widehat{\rho}(\mathcal M)$ for every $k\ge 1$ and all $B_1,\ldots,B_k\in\mathcal M=\{B_+,B_-\}$. Taking $c=1$ gives a nonempty finite set of nonnegative rational matrices without the finiteness property.'''
+problem = "OP-00161"
 claim = "disproof"
